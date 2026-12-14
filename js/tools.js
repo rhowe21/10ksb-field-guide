@@ -7,7 +7,11 @@
   function persisted(id, defaults) {
     const saved = store.get("tool:" + id, null);
     const st = Object.assign({}, defaults, saved || {});
-    st.save = () => { const c = Object.assign({}, st); delete c.save; store.set("tool:" + id, c); };
+    // Only keep what the visitor changed. Untouched sample numbers are never stored,
+    // so they can't be mistaken for the visitor's own (the AI coach prompt reads these).
+    const base = JSON.stringify(defaults);
+    st.save = () => { const c = Object.assign({}, st); delete c.save; if (JSON.stringify(c) === base) store.del("tool:" + id); else store.set("tool:" + id, c); };
+    st.save();
     return st;
   }
   const grid = (...kids) => h("div", { class: "tool-grid" }, ...kids);

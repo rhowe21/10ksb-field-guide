@@ -4,11 +4,24 @@ An unofficial, interactive study guide to the 10,000 Small Businesses curriculum
 
 **What's inside**
 
-- **13 modules & clinics.** Each has a big idea, a study guide, prompts to apply it to your business, flashcards and a quiz.
-- **16 animated tools:** P&L waterfall, variance coach, cash pulse gauge, zero-point runway, overhead-absorbing pricing, break-even chart, seasonality heatmap, balance-sheet scale, 5 C's radar, delegation builder, buyer's journey mapper, worker classification check, need → solution → value, EBITDA valuation with the 30/30/30/10 split, output dashboard, and growth factors compass.
-- **My growth plan.** Every answer collected in one place, exportable as Markdown or PDF.
+- **13 modules and clinics.** Each opens with its 3–5 main lessons, then the detail, a tool, prompts to apply it to your business, a quiz and flashcards.
+- **52 quiz questions.** At least three per module, each with the reason for the answer.
+- **16 tools,** each with a one-line "how to use it": P&L waterfall, variance coach, cash pulse, zero-point runway, overhead-absorbing price, break-even, seasonality heatmap, balance-sheet ratios, 5 C's radar, delegation builder, buyer's journey mapper, worker classification check, need → solution → value, EBITDA valuation, output dashboard and growth factors compass.
+- **My growth plan.** Every answer in one place, exportable.
+- **AI coach.** One button builds a prompt from your plan, your numbers and the curriculum. Paste it into Claude or ChatGPT to check your progress since the program, or add the file to a Claude Project or custom GPT for a standing check-in.
+- **`llms.txt`.** The whole curriculum as plain text, for any AI assistant.
 
 Everything is saved in the visitor's browser (localStorage). There's no backend, no tracking and no build step.
+
+## Editing the content
+
+All copy lives in `js/data.js`. After any edit, run the review loop:
+
+```bash
+node scripts/check.mjs
+```
+
+It goes through every module and fails if one has fewer than 3 or more than 5 main lessons, fewer than 3 quiz questions, a quiz answer that isn't covered by that module's material, a missing explanation, a line repeated elsewhere in the guide, or a tool without a "how to use it" line. When everything passes it rebuilds `llms.txt`. Then bump the `?v=` number on the script tags in `index.html` so browsers load the new files.
 
 ## Run locally
 
@@ -23,6 +36,8 @@ python3 -m http.server 8000
 ```
 10ksb-field-guide/
 ├── index.html
+├── llms.txt       the curriculum as plain text (generated)
+├── scripts/check.mjs   the content review loop
 ├── css/styles.css
 └── js/
     ├── util.js    helpers: DOM, tweening, storage
